@@ -84,3 +84,28 @@ GET = 问：把问题写在地址上，适合搜索、打开页面
 POST = 交：把内容放进信封（body），适合登录、带 JSON 的作业链
 
 对象在内存 → stringify 成文本 → POST 放进 body → 后端 parse 回对象。GET 跳过了中间这步 JSON，把字段直接贴在 URL
+
+
+DOM获取值 
+name 和inputValue 对应
+
+formData结构涉及原型链
+formData和set,string,array同一级别
+如果要传递图片和视频 也可以用json 但是会用base 64(Xdnjwdjwd1212131dwdcwdw)包裹
+JSON传图片很麻烦
+
+React、Vue 做的是 SPA。SPA 只有一个入口页，root 就是 index.html。
+地址从 /login 变到 /home，服务器仍返回这一份 index.html。换掉的是页里的内容，前端路由决定显示哪一块。
+
+<form action> 是 MPA 的跳转方式：
+action="/login.html" 有值 → 提交后浏览器离开当前页，打开这个地址，服务器回另一份 HTML
+action 省略或写成 "" 没有值 → 提交到当前页自己的 URL，等于刷新当前页
+MPA 用这次跳转换页：一个 URL 对应一张 HTML。
+
+SPA 里 action 作用不大。数据要自己走 JSON + fetch，所以提交时调用 e.preventDefault()，停掉浏览器按 action 整页跳走的默认行为。页面留在原地，随后由路由切到另一块内容，文档还是那份 index.html。
+
+TODO: 用 Next.js 写服务端跳转
+表单可以直接交给 Next.js 服务器。登录成功后由服务器发出跳转：
+App Router 里 redirect('/home')
+Pages Router 里 getServerSideProps 返回 { redirect: { destination: '/home' } }
+服务器决定去哪一页，并渲染那一页的 HTML。每个地址不用再手写一张静态 HTML。
