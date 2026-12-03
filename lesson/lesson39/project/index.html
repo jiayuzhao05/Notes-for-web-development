@@ -6,8 +6,8 @@
     <title>Document</title>
   </head>
   <body>
-    <h1>login</h1>
-    <form action="/login.html" method="get">
+    <h1>login123</h1>
+    <form method="get">
       <label>email <input id="email" type="email" name="email" /></label>
       <label>
         password <input id="password" type="password" name="password"
@@ -15,55 +15,66 @@
       <button type="submit">Login</button>
       <button type="reset">reset</button>
     </form>
-    <!-- <script>
-      const form = document.querySelector("form");
-      const emailInput = document.getElementById("email");
-      const pasawordInput = document.getElementById("password");
+    <script>
+      const form = document.querySelector("form"); //getelementById()
+      // const emailInput = document.getElementById("email");
+      // const pasawordInput = document.getElementById("password");
 
-      form.addEventListener('submit', (e)=>{
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
+        const formData = new FormData(form);
+        //js FormData => js object => js json
+        const data = Object.fromEntries(formData);
+        const dataJson = JSON.stringify(data);
 
-        if(!email || !password)
-        {
-          alert("Please fill in password and email");
-          return;
-        }
+        console.log(formData);
+        console.log(data);
+        console.log(dataJson);
+        // const email = emailInput.value.trim();
+        // const password = passwordInput.value;
 
-        const loginData = {email, password};
+        // if(!email || !password)
+        // {
+        //   alert("Please fill in password and email");
+        //   return;
+        // }
 
-        const jsonBody = JSON.stringify(loginData);
+        // const loginData = {email, password};
 
-        localstorage.setItem('lastEmail', email);
+        // const jsonBody = JSON.stringify(loginData);
 
-        try{
-          const response = await fetch('https://api.example.com/login', {
-            method:'POST',
-            headers:{
-              'Content-Type': 'application/json',
-            },
-            body: jsonBody,
-          });
+        // localstorage.setItem('lastEmail', email);
 
-          const result = await response.json();
-          if(!response.ok){
-            alert(result.message || 'Login failed');
-            return;
-          }
+        // try{
+        //   const response = await fetch('https://api.example.com/login', {
+        //     method:'POST',
+        //     headers:{
+        //       'Content-Type': 'application/json',
+        //     },
+        //     body: jsonBody,
+        //   });
 
-          if(result.token){
-            sessionStorage.setItem('token', result.token);
-          }
-          alert('Login successful');
-        } catch(error){
-          alert('login failed');
-        }
-        })
+        //   const result = await response.json();
+        //   if(!response.ok){
+        //     alert(result.message || 'Login failed');
+        //     return;
+        //   }
 
-        const saved = localstorage.getItem('lastEmail');
-        if (saved) emailInput.value = saved;
-    </script> -->
+        //   if(result.token){
+        //     sessionStorage.setItem('token', result.token);
+        //   }
+        //   alert('Login successful');
+        // } catch(error){
+        //   alert('login failed');
+        // }
+        // })
+
+        // const saved = localstorage.getItem('lastEmail');
+        // if (saved) emailInput.value = saved;
+      });
+    </script>
   </body>
 </html>
+
+<!-- 用nodejs把接口写出来 用express js (API)-->

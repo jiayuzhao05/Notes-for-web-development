@@ -43,28 +43,9 @@ html和浏览器在语言上有兼容性
 GET / POST：HTTP 应用层（L5）的两种请求方法，告诉服务器「这次要干什么」
 数据在内存里是 JS 对象；要过网络必须变成文本（JSON.stringify）再放进 HTTP 报文
 
-GET：拿数据 / 查资源，不改服务器状态
-- 参数挂在 URL 后面：/login.html?email=a@b.com&password=123456
-- 没有 body（一般不传 JSON）
-- 会被浏览器记录、收藏、缓存；长度有限
-- HTML：<form method="get"> 点提交 = 跳转 + 刷新，密码会出现在地址栏
-- fetch：fetch(url) 默认就是 GET
-
-POST：提交数据 / 产生一次动作（登录、下单、写库）
-- 数据放在请求体 body，URL 保持干净
-- 适合 JSON：headers Content-Type: application/json + body: JSON.stringify(obj)
-- 后端用 express.json() 反序列化成 req.body
-- 不会进地址栏、不会被随便收藏成「带密码的链接」
-- 登录必须 POST：有密码、会发 token、不是单纯「读一个页面」
-
-对照本课两个页面：
-index.html  form method="get"     浏览器默认提交，数据进 URL，没有序列化 JSON
-login.html  fetch method:"POST"   对象 -> JSON 字符串 -> body -> /api/login
-server.js   app.post("/api/login") 只接 POST；GET 打这个地址不会走登录逻辑
-
 报文结构（都走 TCP，L4；区别在 L5 怎么放数据）：
-GET  /login.html?email=... HTTP/1.1     数据在请求行
-POST /api/login HTTP/1.1                数据在 body
+GET /login.html?email=... HTTP/1.1 数据在请求行
+POST /api/login HTTP/1.1 数据在 body
 Content-Type: application/json
 {"email":"...","password":"..."}
 
@@ -73,7 +54,8 @@ Content-Type: application/json
 
 form 想自己用 JSON 传输：必须 script 里 preventDefault()，否则浏览器只会按 method 做默认提交，不会帮你 stringify
 
-
+可以用post替代所有HTTP常用方法
+get有缺陷 参数会在URL里
 get/post (HTTP（L5）的请求方法)
 
 GET /login.html?email=test@example.com&password=123456 HTTP/1.1
@@ -91,8 +73,7 @@ stringify 不是 GET/POST 本身，而是 POST 传结构化数据时的正文格
 
 登陆需要post?
 1.pass不能进URL
-2. login是动作 不是读取网页  成功后服务器发 token，属于「产生一次结果」
-3.后端只挂post  app.post("/api/login") 不处理 GET，用 GET 打这个地址不会走核对账号的逻辑
+2.login是动作 不是读取网页 成功后服务器发 token，属于「产生一次结果」3.后端只挂post app.post("/api/login") 不处理 GET，用 GET 打这个地址不会走核对账号的逻辑
 4.JSON body 需要 POST（或 PUT/PATCH） GET 约定没有这类 body，对象序列化了也没地方放
 
 浏览器默认提交:
@@ -102,4 +83,4 @@ ethod="post" → body 是 email=...&password=...（application/x-www-form-urlenc
 GET = 问：把问题写在地址上，适合搜索、打开页面
 POST = 交：把内容放进信封（body），适合登录、带 JSON 的作业链
 
-对象在内存 → stringify 成文本 → POST 放进 body → 后端 parse 回对象。GET 跳过了中间这步 JSON，把字段直接贴在 URL 
+对象在内存 → stringify 成文本 → POST 放进 body → 后端 parse 回对象。GET 跳过了中间这步 JSON，把字段直接贴在 URL
