@@ -7,7 +7,7 @@
   </head>
   <body>
     <h1>login123</h1>
-    <form method="get">
+    <form method="post" action="/login">
       <label>email <input id="email" type="email" name="email" /></label>
       <label>
         password <input id="password" type="password" name="password"
@@ -15,14 +15,19 @@
       <button type="submit">Login</button>
       <button type="reset">reset</button>
     </form>
+    <p id="status"></p>
+    <p>Demo account: test@example.com / 123456</p>
     <script>
       const form = document.querySelector("form"); //getelementById()
       // const emailInput = document.getElementById("email");
       // const pasawordInput = document.getElementById("password");
 
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
+      if (new URLSearchParams(location.search).get("error")) {
+        document.getElementById("status").textContent = "Invalid credentials";
+      }
 
+      form.addEventListener("submit", () => {
+        // 不 preventDefault：让浏览器继续按 action POST，服务器才能发出跳转
         const formData = new FormData(form);
         //js FormData => js object => js json
         const data = Object.fromEntries(formData);
@@ -77,4 +82,3 @@
   </body>
 </html>
 
-<!-- 用nodejs把接口写出来 用express js (API)-->

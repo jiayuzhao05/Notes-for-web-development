@@ -109,3 +109,9 @@ TODO: 用 Next.js 写服务端跳转
 App Router 里 redirect('/home')
 Pages Router 里 getServerSideProps 返回 { redirect: { destination: '/home' } }
 服务器决定去哪一页，并渲染那一页的 HTML。每个地址不用再手写一张静态 HTML。
+
+nextjs走<form action={login}>
+App router + server action
+index.html 提交<form method="post" action="/login"> 后端走POST /login,携带HTTPOnly Cookie
+
+login.html提交preventDefault + fetch JSON 后端走POST /api/login，携带sessionStorage 
