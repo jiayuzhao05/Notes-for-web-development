@@ -17,7 +17,7 @@
 // 2.export default 后面要“单个值” 接表达式
 // const a = 1
 // export default a  //不能接变量声明
-// export default function foo() {} //√ 能接函数声明
+// export default function foo() {} //√ 接函数声明
 // export default class Person {} //√ 接类声明
 // export default {}
 // export function fun(){}
@@ -68,7 +68,7 @@
 
 // 依赖关系&循环依赖
 // CMJ:值拷贝 + 循环依赖更“危险”
-// require 拿到的是当时 module.exports 对象的引用，但导出成员本质是“值写进去”
+// require 拿到当时 module.exports 对象的引用，但导出成员是“值写进去”
 // 循环依赖时，可能拿到一个未完全初始化的对象，属性是 undefined，非常容易踩坑
 
 // ESM:基于绑定 + 循环依赖
@@ -76,7 +76,7 @@
 // 引擎在编译阶段就知道循环关系，给出更明确的行为（虽然也要小心，但一般比 CJS 稍安全）
 
 // 代码优化：
-// CMJ: 由于 require 是普通函数调用 + 动态拼路径，编译器很难静态分析出到底用到了哪些成员 打包工具很难做真正的 tree-shaking（通常只能靠启发式）
+// CMJ: 由于 require 是普通函数调用 + 动态拼路径，编译器很难静态分析出到底用到了哪些成员 打包工具很难做tree-shaking（通常只能靠启发式）
 // ESM:import 必须是静态的，路径是常量字符串，导入的标识符也是固定的;打包器能准确知道“用到了哪些导出”，从而做 tree-shaking，丢掉没用的代码;这也是现代前端库都推荐提供 ESM 入口的原因之一
 
 // 动态性：

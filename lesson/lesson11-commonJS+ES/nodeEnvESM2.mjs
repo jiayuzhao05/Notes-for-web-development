@@ -1,4 +1,4 @@
-/**import {b} from './nodeEnvESM1.mjs' //import写在顶部 上面只有其他 import 静态import
+/** import {b} from './nodeEnvESM1.mjs' //import写在顶部 上面只有其他 import 静态import
 import Obj from "./nodeEnvESM1.mjs"
 import * as module from './nodeEnvESM1.mjs'
 import { fn } from './nodeEnvESM1.mjs'
@@ -17,7 +17,7 @@ console.log(b)**/
 //     config = await import('./nodeEnvESM3.mjs');
 // }
 
-//import(modulePath).then((module)
+// import(modulePath).then((module)
 // import('./nodeEnvESM1.mjs').then{}
 
 // 声明:告诉引擎“我要定义一个标识符（变量/函数/类）”，建立名字 → 值的绑定
@@ -31,7 +31,7 @@ console.log(b)**/
 // obj.name        // 成员访问表达式
 // new Foo()       // 实例化表达式
 
-//活绑定 如何实现动态 静态import？
+// 活绑定 如何实现动态 静态import？
 // ESModule 导出“引用”，不是一份“值的拷贝”
 
 // static import 编译时分析好依赖关系
