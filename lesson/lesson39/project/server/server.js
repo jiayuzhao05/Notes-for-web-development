@@ -33,7 +33,7 @@ function sendHome(req, res) {
   res.sendFile(path.join(projectDir, "home.html"));
 }
 
-// 浏览器原生 POST 表单，服务器 303 跳转
+// 原生 POST 表单
 app.post("/login", (req, res) => {
   const email = String(req.body?.email ?? "").trim();
   const password = String(req.body?.password ?? "");
@@ -57,7 +57,7 @@ app.post("/logout", (req, res) => {
 app.get("/home", sendHome);
 app.get("/home.html", sendHome);
 
-// login.html：fetch + JSON，页面不跳转
+// login.html：fetch + JSON
 app.post("/api/login", (req, res) => {
   const { email, password } = req.body ?? {};
 
