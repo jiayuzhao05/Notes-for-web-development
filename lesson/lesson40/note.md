@@ -51,4 +51,8 @@ useEffect：DOM更新后 屏幕已经画完 不会挡住绘制；用于请求 �
 useLayoutEffect： DOM更新后，浏览器上色前；会挡住绘制，里面的活做完才paint；用于量尺寸，同步滚动，改布局以免闪一下；和已经在的DOM布局通信；尽量别用在SSR，服务器没有布局 还可能警告
 
 
+react 用 DFS 算法
+
 作业：反序列化 nodejs后端in lesson39/ 补全
+
+作业： 用 JS 模拟简化的 fiber 算法（处理子节点- 看有无父节点 - completeWork）
