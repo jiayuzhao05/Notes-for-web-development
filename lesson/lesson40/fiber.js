@@ -70,6 +70,7 @@ function performUnitOfWork(fiber) {
 function workLoop(root) {
   let unit = root;
   while (unit) {
+    //驱动整颗fiber树 每次处理一个节点 拿到下一个需要处理的节点 直到整棵树结束
     unit = performUnitOfWork(unit);
   }
 }
